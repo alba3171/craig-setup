@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Set up Craig</title>
+<!--
+  One friend's setup page (Board 466afbc45d7b). One file that works in two places:
+  - on the share port, which fills CRAIG_CONFIG below (iphone_install.friend_page);
+  - as a static page, which reads the same keys from the link's #fragment
+    (#name=Matt&code=…&port=https://…:8443&zip=https://…/CraigSetup.zip&tf=https://testflight…).
+  The pictures (gk1-4.png) sit next to it. Nothing here reaches the mini by itself.
+-->
+<script>window.CRAIG_CONFIG = /*CRAIG_CONFIG*/null;</script>
+<style>
+  :root {
+    --ink:#111; --soft:#6b6b70; --line:#e6e6ea; --bg:#fff; --blue:#0a84ff; --warn:#b3261e;
+    --fg: var(--ink); --mut: var(--soft); --faint: #b9b6aa;
+    --accent: #6b7c3f; --accentFg: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink:#f2f2f4; --soft:#9a9aa1; --line:#2a2a2e; --bg:#000;
+      --faint: #55555a; --accent: #a4b096; --accentFg: #000;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--ink); }
+  body { font:17px/1.45 -apple-system, system-ui, sans-serif; overflow-x:hidden; }
+  main { max-width:560px; margin:0 auto; padding:44px 22px 64px; }
+  h1 { font-size:28px; line-height:1.2; font-weight:700; margin:0 0 10px; letter-spacing:-0.01em; }
+  h2 { font-size:19px; font-weight:650; margin:40px 0 6px; }
+  p { margin:8px 0; }
+  .soft { color:var(--soft); }
+  .lead { font-size:19px; color:var(--soft); margin:0 0 26px; }
+  .facts { margin:22px 0 0; padding:0; list-style:none; }
+  .facts li { padding:12px 0; border-top:1px solid var(--line); display:flex; gap:14px; align-items:baseline; }
+  .facts li:last-child { border-bottom:1px solid var(--line); }
+  .facts b { min-width:92px; font-weight:600; }
+  a { color:var(--blue); }
+  .go { display:block; width:100%; padding:16px; border-radius:14px; background:var(--blue); color:#fff;
+        text-align:center; text-decoration:none; font-weight:650; font-size:18px; margin:18px 0 6px; }
+  .go.quiet { background:transparent; color:var(--blue); border:1.5px solid var(--blue); }
+  .steps { list-style:none; margin:14px 0 0; padding:0; counter-reset:s; }
+  .steps > li { counter-increment:s; position:relative; padding:0 0 26px 44px; }
+  .steps > li::before { content:counter(s); position:absolute; left:0; top:0; width:30px; height:30px;
+        border-radius:50%; background:var(--ink); color:var(--bg); font-weight:700; font-size:15px;
+        display:flex; align-items:center; justify-content:center; }
+  .steps img { display:block; max-width:100%; height:auto; margin:10px 0 0; border-radius:12px;
+        border:1px solid var(--line); }
+  .warn { color:var(--warn); font-weight:600; }
+  .note { margin:26px 0 0; padding:14px 0 0; border-top:1px solid var(--line); }
+  .hide { display:none !important; }
+  .stop h1 { margin-top:30vh; text-align:center; font-size:22px; }
+  .stop p { text-align:center; }
+
+  /* Mac · Track (Board 466afbc45d7b design B) */
+  #mac {
+    max-width:760px; padding:56px 48px 64px; color:var(--fg);
+  }
+  @media (max-width:600px) {
+    #mac { padding:44px 20px 56px; }
+  }
+  #mac a:not(.go) { color:var(--accent); }
+  #mac .mac-hero { margin-top:0; }
+  #mac .mac-wordmark { font-size:20px; font-weight:700; margin:0 0 40px; color:var(--fg); }
+  #mac .mac-wordmark span { color:var(--mut); }
+  #mac .mac-name { font-size:56px; font-weight:700; line-height:1; display:block; }
+  #mac .mac-greet-tail { font-size:24px; color:var(--fg); font-weight:400; }
+  #mac .mac-coming { font-size:16px; color:var(--mut); margin:12px 0 0; line-height:1.45; }
+  #mac .mac-facts {
+    display:flex; flex-wrap:wrap; gap:12px 20px; align-items:flex-start;
+    margin-top:20px; font-size:14px; list-style:none; padding:0;
+  }
+  #mac .mac-facts li {
+    display:flex; gap:8px; align-items:flex-start; max-width:220px;
+    padding:0; border:none;
+  }
+  #mac .mac-facts .mac-fact-body strong { color:var(--fg); font-weight:600; }
+  #mac .mac-facts .mac-fact-sub { font-size:12px; color:var(--mut); display:block; margin-top:2px; }
+  #mac .mac-facts .mac-fact-time { max-width:none; align-items:center; }
+  #mac .mac-facts .mac-fact-time strong { font-size:15px; font-weight:600; }
+  #mac .mac-signin { font-size:16px; color:var(--mut); margin:16px 0 0; line-height:1.45; }
+  #mac .mac-icon { flex-shrink:0; }
+  #mac .track {
+    position:relative; margin-top:48px; padding-left:56px;
+    border-left:2px solid var(--line); margin-left:15px;
+  }
+  #mac .track-step { margin-bottom:48px; position:relative; }
+  #mac .track-step:last-child { margin-bottom:0; }
+  #mac .track-num {
+    position:absolute; left:-71px; top:0; width:30px; height:30px; border-radius:50%;
+    border:2px solid var(--accent); display:flex; align-items:center; justify-content:center;
+    font-weight:600; font-size:15px; color:var(--accent); background:var(--bg);
+  }
+  #mac .track-num.faint { border-color:var(--faint); color:var(--faint); }
+  #mac .track-title { font-size:20px; font-weight:600; margin:0; line-height:1.25; }
+  #mac .track-title.faint { color:var(--faint); }
+  #mac .track-body { font-size:15px; margin:8px 0 0; line-height:1.45; }
+  #mac .track-note { font-size:14px; color:var(--mut); margin:10px 0 0; line-height:1.45; }
+  #mac .track-note.faint { color:var(--faint); }
+  #mac .go.mac-go {
+    display:inline-block; width:auto; height:34px; line-height:34px; padding:0 18px;
+    border-radius:9px; background:var(--accent); color:var(--accentFg);
+    font-size:15px; font-weight:600; margin:12px 0 0;
+  }
+  #mac .gk-grid {
+    list-style:none; margin:12px 0 0; padding:0;
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:20px;
+  }
+  @media (max-width:900px) {
+    #mac .gk-grid { grid-template-columns:repeat(2, 1fr); }
+  }
+  @media (max-width:520px) {
+    #mac .gk-grid { grid-template-columns:1fr; }
+  }
+  #mac .gk-grid li { min-width:0; padding:0; border:none; }
+  #mac .gk-grid img {
+    display:block; width:100%; height:auto; margin:0;
+    border-radius:12px; border:1px solid var(--line);
+  }
+  #mac .gk-cap { font-size:13px; margin:6px 0 0; line-height:1.35; color:var(--fg); }
+</style>
+</head>
+<body>
+<main id="off" class="stop hide">
+  <h1>This link is no longer active.</h1>
+  <p class="soft">Ask <span data-k="owner">the person who sent it</span> for a new one.</p>
+</main>
+
+<main id="mac" class="hide">
+  <p class="mac-wordmark">Craig<span>.</span></p>
+  <div class="mac-hero">
+    <h1 class="mac-hero-title" style="margin:0;font-size:inherit;font-weight:inherit;letter-spacing:normal">
+      <span class="mac-name" data-k="name"></span><span class="mac-greet-tail">this sets up Craig on your Mac and iPhone.</span>
+    </h1>
+    <p class="mac-coming">Craig is <span data-k="owner">a friend</span>'s assistant, made into apps you already know how to use.
+      You'll get your own copy, on your own Mac, signed in to your own accounts.</p>
+    <ul class="mac-facts">
+      <li>
+        <svg class="mac-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--mut)" stroke-width="1.4" aria-hidden="true"><rect x="2" y="4" width="16" height="11" rx="1.5"/><path d="M6 17h8"/></svg>
+        <span class="mac-fact-body"><strong>A Mac with Apple silicon</strong>
+          <span class="mac-fact-sub">M1 or newer. Apple menu → About This Mac shows it.</span></span>
+      </li>
+      <li>
+        <svg class="mac-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--mut)" stroke-width="1.4" aria-hidden="true"><rect x="6" y="2" width="8" height="16" rx="2"/></svg>
+        <span class="mac-fact-body"><strong>An iPhone</strong></span>
+      </li>
+      <li>
+        <svg class="mac-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--mut)" stroke-width="1.4" aria-hidden="true"><path d="M10 2l1.5 5.5L17 9l-5.5 1.5L10 16l-1.5-5.5L3 9l5.5-1.5z"/></svg>
+        <span class="mac-fact-body"><strong>A paid Claude plan</strong>
+          <span class="mac-fact-sub">Pro or Max. The free plan doesn't include Claude Code.
+            <a href="https://claude.com/pricing" target="_blank" rel="noopener">See Claude's plans</a>.</span></span>
+      </li>
+      <li class="mac-fact-time">
+        <svg class="mac-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--mut)" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 6v4l3 2"/></svg>
+        <strong>About <span data-k="minutes">15</span> minutes</strong>
+      </li>
+    </ul>
+    <p class="mac-signin">You'll sign in to Tailscale, which lets your phone reach your Mac, and to Claude. Both open in your browser.</p>
+  </div>
+
+  <div id="intel" class="note hide">
+    <p class="warn">This Mac has an Intel chip, so Craig can't run on it yet.</p>
+    <p class="soft">Craig needs a Mac with Apple silicon (M1 or newer). Nothing has been downloaded.
+      If you have another Mac, open this link on that one.</p>
+  </div>
+
+  <div id="steps-wrap">
+    <div class="track">
+      <div class="track-step">
+        <span class="track-num" aria-hidden="true">1</span>
+        <p class="track-title">Download Craig Setup</p>
+        <a class="go mac-go" id="download" href="#">Download Craig Setup</a>
+        <p class="track-note">Your Mac will check it before it opens. Step 2 shows how.</p>
+        <p class="track-note">Safari asks whether to allow downloads from this site: click Allow. Then open Craig Setup from Downloads.</p>
+      </div>
+      <div class="track-step" id="gk-track">
+        <span class="track-num" aria-hidden="true">2</span>
+        <p class="track-title">Let your Mac open it</p>
+        <p class="track-body">Craig comes from a friend, not the App Store, so your Mac asks you to check it first.
+          It looks like this, once, the first time you open Craig Setup.</p>
+        <ol class="gk-grid" id="gk">
+          <li><img src="gk1.png" alt="The Not Opened box, with Move to Trash in blue and Done below it" width="533" height="594" loading="lazy">
+            <p class="gk-cap"><b>Click Done.</b> Your Mac says &ldquo;Craig Setup&rdquo; Not Opened.
+              <span class="warn">Don't click the blue Move to Trash.</span></p></li>
+          <li><img src="gk2.png" alt="Privacy and Security, with Open Anyway next to Craig Setup was blocked" width="720" height="268" loading="lazy">
+            <p class="gk-cap"><b>Click Open Anyway</b> in System Settings, under Privacy &amp; Security. Scroll down to Security to find it.</p></li>
+          <li><img src="gk3.png" alt="The Open Craig Setup box, with Open Anyway as the middle button" width="525" height="720" loading="lazy">
+            <p class="gk-cap"><b>Click Open Anyway</b> again when your Mac asks.
+              <span class="warn">The blue button is Move to Trash.</span></p></li>
+          <li><img src="gk4.png" alt="The password box from Privacy and Security" width="552" height="720" loading="lazy">
+            <p class="gk-cap"><b>Type your Mac's password</b> and click OK. That's the only time it's needed.</p></li>
+        </ol>
+      </div>
+      <div class="track-step">
+        <span class="track-num" aria-hidden="true">3</span>
+        <p class="track-title">Set up Craig</p>
+        <a class="go mac-go" id="setup" href="#">Set up Craig</a>
+        <p class="track-note">Opens Craig Setup with your invite. It takes it from here and tells you when it needs you.</p>
+        <p class="track-note">Once Craig Setup has opened, come back here and click Set up Craig. Safari asks whether to open Craig Setup: click Allow.</p>
+      </div>
+      <div class="track-step">
+        <span class="track-num faint" aria-hidden="true">4</span>
+        <p class="track-title faint">Your iPhone</p>
+        <p class="track-note faint">At the end, point your iPhone&rsquo;s Camera at the code on your Mac.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<main id="phone" class="hide">
+  <h1>Now your iPhone<span data-k="name-comma"></span>.</h1>
+  <p class="lead">Three apps, in this order. Each one takes a minute.</p>
+  <ol class="steps">
+    <li><b>Get TestFlight</b> from the App Store. It's Apple's app for trying apps before they're in the store.
+      <a class="go quiet" href="https://apps.apple.com/app/testflight/id899247664">Get TestFlight</a></li>
+    <li><b>Get Craig Hub</b> through TestFlight. This link opens it there: tap Accept, then Install.
+      <a class="go quiet" id="tf" href="#">Get Craig Hub</a></li>
+    <li><b>Get Tailscale</b> and sign in with <b>the same account you used on your Mac</b>. It's how your phone reaches your Mac, from anywhere. Tap Allow when it asks to add a VPN.
+      <a class="go quiet" href="https://apps.apple.com/app/tailscale/id1470499037">Get Tailscale</a></li>
+  </ol>
+  <a class="go" id="open-hub" href="craighub://">Open Craig Hub</a>
+  <p class="soft">Craig Hub finds your Mac by itself. Tap Connect, and you're in.</p>
+</main>
+
+<script>
+(function () {
+  var cfg = window.CRAIG_CONFIG || {};
+  // A static copy carries its keys in the #fragment (never sent to any server) or the ?query.
+  function readParams(s) {
+    var out = {};
+    (s || "").replace(/^[#?]/, "").split("&").forEach(function (kv) {
+      if (!kv) return;
+      var i = kv.indexOf("=");
+      var k = decodeURIComponent(i < 0 ? kv : kv.slice(0, i));
+      var v = i < 0 ? "1" : decodeURIComponent(kv.slice(i + 1).replace(/\+/g, " "));
+      out[k] = v;
+    });
+    return out;
+  }
+  var q = readParams(location.search), h = readParams(location.hash);
+  [q, h].forEach(function (p) { for (var k in p) if (!(k in cfg) || cfg[k] == null || cfg[k] === "") cfg[k] = p[k]; });
+
+  function set(k, v) {
+    document.querySelectorAll('[data-k="' + k + '"]').forEach(function (el) { if (v) el.textContent = v; });
+  }
+  set("name", cfg.name || "Hello");
+  set("owner", cfg.owner);
+  set("minutes", cfg.minutes);
+  set("name-comma", cfg.name ? ", " + cfg.name : "");
+
+  function show(id) { document.getElementById(id).classList.remove("hide"); }
+
+  if (cfg.off === true || cfg.off === "1") { show("off"); return; }
+
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+            (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (ios || cfg.phone === true || cfg.phone === "1") {
+    show("phone");
+    if (cfg.tf) document.getElementById("tf").href = cfg.tf;
+    if (cfg.mac) {
+      document.getElementById("open-hub").href = "craighub://connect?url=" + encodeURIComponent(cfg.mac);
+    }
+    return;
+  }
+
+  show("mac");
+  if (cfg.notarised === true || cfg.notarised === "1") {
+    var gkTrack = document.getElementById("gk-track");
+    if (gkTrack) gkTrack.classList.add("hide");
+  }
+  var zip = cfg.zip || (cfg.code ? "/iphone/" + encodeURIComponent(cfg.code) + "/mac/CraigSetup.zip" : "#");
+  document.getElementById("download").href = zip;
+  var link = "craigsetup://setup?port=" + encodeURIComponent(cfg.port || "") +
+             "&code=" + encodeURIComponent(cfg.code || "");
+  if (cfg.page) link += "&page=" + encodeURIComponent(cfg.page);
+  if (cfg.invite) link += "&invite=" + encodeURIComponent(cfg.invite);
+  if (cfg.owner) link += "&owner=" + encodeURIComponent(cfg.owner);
+  document.getElementById("setup").href = link;
+
+  // Intel or Apple silicon: Safari says "Intel Mac" either way, so ask the graphics chip.
+  // An Intel GPU names itself; Apple's GPUs (and only those, on a Mac) decode ASTC textures.
+  function intelMac() {
+    try {
+      var gl = document.createElement("canvas").getContext("webgl");
+      if (!gl) return false;
+      var dbg = gl.getExtension("WEBGL_debug_renderer_info");
+      var r = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : "";
+      if (/intel|amd|radeon/i.test(r)) return true;      // the chip names itself (Chrome, Firefox)
+      if (/apple m\d/i.test(r)) return false;              // Apple silicon names itself too
+      // Safari says only "Apple GPU": Apple silicon decodes ASTC textures, an Intel Mac's GPU doesn't.
+      if (/apple gpu/i.test(r)) return !gl.getExtension("WEBGL_compressed_texture_astc");
+      return false;                                         // not sure: never stop them on a guess
+    } catch (e) { return false; }
+  }
+  if (intelMac()) {
+    show("intel");
+    document.getElementById("steps-wrap").classList.add("hide");
+  }
+})();
+</script>
+</body>
+</html>
