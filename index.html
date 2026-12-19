@@ -179,9 +179,11 @@
       <div class="track-step" id="gk-track">
         <span class="track-num" aria-hidden="true">2</span>
         <p class="track-title">Let your Mac open it</p>
-        <p class="track-body">Craig comes from a friend, not the App Store, so your Mac asks you to check it first.
+        <p class="track-body" id="gk-one">The first time you open Craig Setup, your Mac asks
+          &ldquo;Are you sure you want to open it?&rdquo; Click the blue <b>Open</b>. Apple has already checked it.</p>
+        <p class="track-body hide" id="gk-body">Craig comes from a friend, not the App Store, so your Mac asks you to check it first.
           It looks like this, once, the first time you open Craig Setup.</p>
-        <ol class="gk-grid" id="gk">
+        <ol class="gk-grid hide" id="gk">
           <li><img src="gk1.png" alt="The Not Opened box, with Move to Trash in blue and Done below it" width="533" height="594" loading="lazy">
             <p class="gk-cap"><b>Click Done.</b> Your Mac says &ldquo;Craig Setup&rdquo; Not Opened.
               <span class="warn">Don't click the blue Move to Trash.</span></p></li>
@@ -267,9 +269,11 @@
   }
 
   show("mac");
-  if (cfg.notarised === true || cfg.notarised === "1") {
-    var gkTrack = document.getElementById("gk-track");
-    if (gkTrack) gkTrack.classList.add("hide");
+  // A notarised Setup gets one "Are you sure you want to open it?" box with a blue Open. The four-picture
+  // Open Anyway guide is only for a Setup that isn't notarised, when the share says so.
+  if (cfg.notarised === false || cfg.notarised === "0") {
+    ["gk-body", "gk"].forEach(function (id) { document.getElementById(id).classList.remove("hide"); });
+    document.getElementById("gk-one").classList.add("hide");
   }
   var zip = cfg.zip || (cfg.code ? "/iphone/" + encodeURIComponent(cfg.code) + "/mac/CraigSetup.zip" : "#");
   document.getElementById("download").href = zip;
